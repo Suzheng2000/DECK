@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://action_panel_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/widgets/ActionPanel.gd" id="1_ap001"]
+
+[node name="ActionPanel" type="Control"]
+script = ExtResource("1_ap001")
+custom_minimum_size = Vector2(400, 110)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TimerLabel" type="Label" parent="VBox"]
+text = "Waiting..."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="VBox"]
+alignment = 1
+
+[node name="FoldBtn" type="Button" parent="VBox/Buttons"]
+custom_minimum_size = Vector2(80, 0)
+text = "Fold"
+
+[node name="CallBtn" type="Button" parent="VBox/Buttons"]
+custom_minimum_size = Vector2(100, 0)
+text = "Check / Call"
+
+[node name="RaiseToEdit" type="LineEdit" parent="VBox/Buttons"]
+custom_minimum_size = Vector2(80, 0)
+placeholder_text = "Raise to..."
+
+[node name="RaiseBtn" type="Button" parent="VBox/Buttons"]
+custom_minimum_size = Vector2(80, 0)
+text = "Raise"

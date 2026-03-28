@@ -1,0 +1,103 @@
+[gd_scene load_steps=2 format=3 uid="uid://webrtc_panel_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/widgets/WebRTCHandshakePanel.gd" id="1_wp001"]
+
+[node name="WebRTCHandshakePanel" type="Control"]
+script = ExtResource("1_wp001")
+custom_minimum_size = Vector2(480, 400)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBox"]
+text = "WebRTC Signaling"
+horizontal_alignment = 1
+
+[node name="ModeBtns" type="HBoxContainer" parent="VBox"]
+alignment = 1
+
+[node name="HostModeBtn" type="Button" parent="VBox/ModeBtns"]
+text = "I am the Host"
+
+[node name="ClientModeBtn" type="Button" parent="VBox/ModeBtns"]
+text = "I am a Client"
+
+[node name="StatusLabel" type="Label" parent="VBox"]
+text = "Select mode above."
+autowrap_mode = 3
+
+[node name="HostPanel" type="VBoxContainer" parent="VBox"]
+visible = false
+
+[node name="PrepareBtn" type="Button" parent="VBox/HostPanel"]
+text = "Prepare New Peer Slot"
+
+[node name="PeerIdLabel" type="Label" parent="VBox/HostPanel"]
+text = "Peer slot: (none)"
+
+[node name="OfferOutLabel" type="Label" parent="VBox/HostPanel"]
+text = "My Offer (copy and send to client):"
+
+[node name="OfferOut" type="TextEdit" parent="VBox/HostPanel"]
+custom_minimum_size = Vector2(0, 60)
+editable = false
+placeholder_text = "(offer will appear here)"
+
+[node name="CopyOfferBtn" type="Button" parent="VBox/HostPanel"]
+text = "Copy Offer"
+
+[node name="AnswerInLabel" type="Label" parent="VBox/HostPanel"]
+text = "Paste Client Answer:"
+
+[node name="AnswerIn" type="TextEdit" parent="VBox/HostPanel"]
+custom_minimum_size = Vector2(0, 60)
+placeholder_text = "(paste client answer here)"
+
+[node name="SetAnswerBtn" type="Button" parent="VBox/HostPanel"]
+text = "Set Answer"
+
+[node name="CopyMyCandidatesBtn" type="Button" parent="VBox/HostPanel"]
+text = "Copy My ICE Candidates"
+
+[node name="RemoteCandidatesInLabel" type="Label" parent="VBox/HostPanel"]
+text = "Paste Client ICE Candidates:"
+
+[node name="RemoteCandidatesIn" type="TextEdit" parent="VBox/HostPanel"]
+custom_minimum_size = Vector2(0, 50)
+placeholder_text = "(paste client candidates here)"
+
+[node name="AddRemoteCandidatesBtn" type="Button" parent="VBox/HostPanel"]
+text = "Add Remote Candidates"
+
+[node name="ClientPanel" type="VBoxContainer" parent="VBox"]
+visible = false
+
+[node name="OfferInLabel" type="Label" parent="VBox/ClientPanel"]
+text = "Paste Host Offer:"
+
+[node name="OfferIn" type="TextEdit" parent="VBox/ClientPanel"]
+custom_minimum_size = Vector2(0, 60)
+placeholder_text = "(paste host offer here)"
+
+[node name="SetOfferBtn" type="Button" parent="VBox/ClientPanel"]
+text = "Set Offer (generates answer)"
+
+[node name="CopyAnswerBtn" type="Button" parent="VBox/ClientPanel"]
+text = "Copy My Answer"
+
+[node name="CopyMyCandidatesBtn" type="Button" parent="VBox/ClientPanel"]
+text = "Copy My ICE Candidates"
+
+[node name="RemoteCandidatesInLabel" type="Label" parent="VBox/ClientPanel"]
+text = "Paste Host ICE Candidates:"
+
+[node name="RemoteCandidatesIn" type="TextEdit" parent="VBox/ClientPanel"]
+custom_minimum_size = Vector2(0, 50)
+placeholder_text = "(paste host candidates here)"
+
+[node name="AddRemoteCandidatesBtn" type="Button" parent="VBox/ClientPanel"]
+text = "Add Remote Candidates"
