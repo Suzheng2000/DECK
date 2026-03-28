@@ -1,0 +1,118 @@
+[gd_scene load_steps=3 format=3 uid="uid://main_menu_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/MainMenu.gd" id="1_mm001"]
+[ext_resource type="PackedScene" path="res://scenes/ui/widgets/WebRTCHandshakePanel.tscn" id="2_mm002"]
+
+[node name="MainMenu" type="Control"]
+script = ExtResource("1_mm001")
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -340.0
+offset_right = 260.0
+offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBox"]
+text = "DECK — Texas Hold'em"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="Separator0" type="HSeparator" parent="VBox"]
+
+[node name="ConfigBox" type="VBoxContainer" parent="VBox"]
+
+[node name="NameRow" type="HBoxContainer" parent="VBox/ConfigBox"]
+
+[node name="NameLabel" type="Label" parent="VBox/ConfigBox/NameRow"]
+custom_minimum_size = Vector2(120, 0)
+text = "Your Name:"
+
+[node name="PlayerNameEdit" type="LineEdit" parent="VBox/ConfigBox/NameRow"]
+size_flags_horizontal = 3
+placeholder_text = "Player"
+text = "Player"
+
+[node name="BuyInRow" type="HBoxContainer" parent="VBox/ConfigBox"]
+
+[node name="BuyInLabel" type="Label" parent="VBox/ConfigBox/BuyInRow"]
+custom_minimum_size = Vector2(120, 0)
+text = "Buy-In:"
+
+[node name="BuyInEdit" type="LineEdit" parent="VBox/ConfigBox/BuyInRow"]
+size_flags_horizontal = 3
+text = "1000"
+
+[node name="SBRow" type="HBoxContainer" parent="VBox/ConfigBox"]
+
+[node name="SBLabel" type="Label" parent="VBox/ConfigBox/SBRow"]
+custom_minimum_size = Vector2(120, 0)
+text = "Small Blind:"
+
+[node name="SBEdit" type="LineEdit" parent="VBox/ConfigBox/SBRow"]
+size_flags_horizontal = 3
+text = "10"
+
+[node name="BBRow" type="HBoxContainer" parent="VBox/ConfigBox"]
+
+[node name="BBLabel" type="Label" parent="VBox/ConfigBox/BBRow"]
+custom_minimum_size = Vector2(120, 0)
+text = "Big Blind:"
+
+[node name="BBEdit" type="LineEdit" parent="VBox/ConfigBox/BBRow"]
+size_flags_horizontal = 3
+text = "20"
+
+[node name="Separator1" type="HSeparator" parent="VBox"]
+
+[node name="LanTitle" type="Label" parent="VBox"]
+text = "LAN Connection"
+horizontal_alignment = 1
+
+[node name="LanBox" type="VBoxContainer" parent="VBox"]
+
+[node name="IpRow" type="HBoxContainer" parent="VBox/LanBox"]
+
+[node name="IpLabel" type="Label" parent="VBox/LanBox/IpRow"]
+custom_minimum_size = Vector2(60, 0)
+text = "IP:"
+
+[node name="IpEdit" type="LineEdit" parent="VBox/LanBox/IpRow"]
+size_flags_horizontal = 3
+text = "127.0.0.1"
+
+[node name="PortLabel" type="Label" parent="VBox/LanBox/IpRow"]
+text = "  Port:"
+
+[node name="PortEdit" type="LineEdit" parent="VBox/LanBox/IpRow"]
+custom_minimum_size = Vector2(70, 0)
+text = "7350"
+
+[node name="LanBtns" type="HBoxContainer" parent="VBox/LanBox"]
+alignment = 1
+
+[node name="CreateLanBtn" type="Button" parent="VBox/LanBox/LanBtns"]
+text = "Create LAN Game (Host)"
+
+[node name="JoinLanBtn" type="Button" parent="VBox/LanBox/LanBtns"]
+text = "Join LAN Game"
+
+[node name="Separator2" type="HSeparator" parent="VBox"]
+
+[node name="WebRTCToggleBtn" type="Button" parent="VBox"]
+text = "Show WebRTC Panel"
+
+[node name="WebRTCPanel" parent="VBox" instance=ExtResource("2_mm002")]
+visible = false
+
+[node name="StatusLabel" type="Label" parent="VBox"]
+text = "Ready."
+autowrap_mode = 3

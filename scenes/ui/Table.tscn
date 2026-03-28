@@ -1,0 +1,125 @@
+[gd_scene load_steps=3 format=3 uid="uid://table_scene_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/Table.gd" id="1_t001"]
+[ext_resource type="PackedScene" path="res://scenes/ui/widgets/ActionPanel.tscn" id="2_t002"]
+
+[node name="Table" type="Control"]
+script = ExtResource("1_t001")
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="TopBar" type="HBoxContainer" parent="RootVBox"]
+
+[node name="StateLabel" type="Label" parent="RootVBox/TopBar"]
+size_flags_horizontal = 3
+text = "State: WAITING"
+
+[node name="PotLabel" type="Label" parent="RootVBox/TopBar"]
+size_flags_horizontal = 3
+text = "Pot: 0"
+horizontal_alignment = 1
+
+[node name="DealerLabel" type="Label" parent="RootVBox/TopBar"]
+size_flags_horizontal = 3
+text = "Dealer: —"
+horizontal_alignment = 2
+
+[node name="HSep0" type="HSeparator" parent="RootVBox"]
+
+[node name="Body" type="HBoxContainer" parent="RootVBox"]
+size_flags_vertical = 3
+
+[node name="PlayersPanel" type="VBoxContainer" parent="RootVBox/Body"]
+custom_minimum_size = Vector2(220, 0)
+
+[node name="PlayersPanelTitle" type="Label" parent="RootVBox/Body/PlayersPanel"]
+text = "Players"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="PlayersLabel" type="Label" parent="RootVBox/Body/PlayersPanel"]
+text = "(no players)"
+size_flags_vertical = 3
+autowrap_mode = 3
+
+[node name="VSep0" type="VSeparator" parent="RootVBox/Body"]
+
+[node name="CenterPanel" type="VBoxContainer" parent="RootVBox/Body"]
+size_flags_horizontal = 3
+
+[node name="CommunityLabel" type="Label" parent="RootVBox/Body/CenterPanel"]
+text = "Board: —"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="MyCardsLabel" type="Label" parent="RootVBox/Body/CenterPanel"]
+text = "Your cards: —"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="ActionPanel" parent="RootVBox/Body/CenterPanel" instance=ExtResource("2_t002")]
+visible = false
+
+[node name="VSep1" type="VSeparator" parent="RootVBox/Body"]
+
+[node name="AdminPanel" type="VBoxContainer" parent="RootVBox/Body"]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+
+[node name="AdminTitle" type="Label" parent="RootVBox/Body/AdminPanel"]
+text = "Host Controls"
+horizontal_alignment = 1
+
+[node name="StartHandBtn" type="Button" parent="RootVBox/Body/AdminPanel"]
+text = "Start Hand"
+
+[node name="ForceRestartBtn" type="Button" parent="RootVBox/Body/AdminPanel"]
+text = "Force Restart"
+disabled = true
+
+[node name="BlindsTitle" type="Label" parent="RootVBox/Body/AdminPanel"]
+text = "Blinds (WAITING only):"
+
+[node name="BlindsRow" type="HBoxContainer" parent="RootVBox/Body/AdminPanel"]
+
+[node name="SBLabel" type="Label" parent="RootVBox/Body/AdminPanel/BlindsRow"]
+text = "SB:"
+
+[node name="SBEdit" type="LineEdit" parent="RootVBox/Body/AdminPanel/BlindsRow"]
+custom_minimum_size = Vector2(50, 0)
+text = "10"
+
+[node name="BBLabel" type="Label" parent="RootVBox/Body/AdminPanel/BlindsRow"]
+text = "  BB:"
+
+[node name="BBEdit" type="LineEdit" parent="RootVBox/Body/AdminPanel/BlindsRow"]
+custom_minimum_size = Vector2(50, 0)
+text = "20"
+
+[node name="ApplyBtn" type="Button" parent="RootVBox/Body/AdminPanel/BlindsRow"]
+text = "Apply"
+
+[node name="HSep1" type="HSeparator" parent="RootVBox"]
+
+[node name="ShowdownBox" type="PanelContainer" parent="RootVBox"]
+custom_minimum_size = Vector2(0, 80)
+
+[node name="ShowdownText" type="Label" parent="RootVBox/ShowdownBox"]
+text = "(showdown results will appear here)"
+autowrap_mode = 3
+
+[node name="LogLabel" type="Label" parent="RootVBox"]
+text = ""
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 60)

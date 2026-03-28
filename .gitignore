@@ -1,0 +1,9 @@
+# Godot 4 build artifacts and editor cache
+.godot/
+*.import
+export/
+export_presets.cfg
+
+# OS-generated files
+.DS_Store
+Thumbs.db
